@@ -58,3 +58,31 @@ This repo is mostly **set-and-forget**. Common reasons to touch it:
 - Do not commit `.env` files or tokens.
 - Do not modify `package-lock.json` manually.
 - Do not add GitHub Actions workflows without testing them locally first — this fork has no CI baseline to compare against.
+
+---
+
+## AI Agent Mistakes Log
+
+이 섹션은 AI 에이전트가 이 레포에서 실수한 내용을 기록합니다.
+새로운 실수를 발견하면 아래에 추가하세요.
+
+형식:
+```
+### YYYY-MM-DD — Agent: [이름]
+**실수**: 무슨 일이 있었는지
+**영향**: 어떤 문제가 생겼는지
+**수정**: 어떻게 고쳤는지
+**교훈**: 다음에 뭘 확인해야 하는지
+```
+
+---
+
+### 2026-05-26 — Agent: Claude Code
+
+**실수**: AGENTS.md 초안에서 "ESLint / Prettier / Jest CI 체크를 통과해야 머지 가능" 이라고 명시함.
+
+**영향**: 실제로는 `.github/workflows/` 디렉토리 자체가 없어 CI가 전혀 없음. 다른 에이전트가 이 문서를 읽으면 존재하지 않는 CI gate를 통과하려고 시간을 낭비할 수 있음.
+
+**수정**: "CI 체크 없음, 로컬에서 수동 확인 가능" 으로 정정.
+
+**교훈**: CI 요구사항을 문서화하기 전에 반드시 `.github/workflows/` 존재 여부를 먼저 확인할 것. `package.json`에 스크립트가 있다고 CI가 있다는 뜻이 아님.
