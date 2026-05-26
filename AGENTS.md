@@ -7,72 +7,54 @@ Read this **before** making any changes to this repository.
 
 ## Project Overview
 
-This is a fork of [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats) — a Vercel-deployed Node.js API that generates dynamic GitHub stats cards as SVGs.
+This is a personal fork of [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats), deployed on Vercel as a private stats API server.
 
+- **Purpose**: Self-hosted GitHub stats card API to avoid rate limits on the public shared server.
+- **Live URL**: `https://my-github-stats-two-alpha.vercel.app`
+- **Used by**: `henry9904/henry9904` profile README
 - Entry points: `api/*.js` (Vercel serverless functions)
 - Core logic: `src/`
-- Tests: `tests/`
 - Node.js version: `>=22` (see `.nvmrc`)
 
 ---
 
-## CI Checks That Must Pass
+## Repository State
 
-All three checks must pass before merging.
+This fork has **no GitHub Actions CI workflows**. There are no automated lint/test checks on push.
 
-### 1. ESLint
-
-```bash
-npm run lint
-```
-
-- Config: `eslint.config.mjs`
-- Zero warnings allowed (`--max-warnings 0`)
-- Covers `src/`, `scripts/`, `tests/`, `api/`, `themes/`
-
-### 2. Prettier
+If you make changes locally and want to verify before pushing:
 
 ```bash
-npm run format:check
+npm install
+npm run lint          # ESLint (zero warnings)
+npm run format:check  # Prettier
+npm test              # Jest (with coverage)
 ```
 
-- Config: `.prettierrc.json`
-- Run `npm run format` to auto-fix formatting issues before committing.
-
-### 3. Jest Tests
-
-```bash
-npm test
-```
-
-- Runs with `--coverage`
-- If you add new functionality, add corresponding tests in `tests/`
-- Do not delete or skip existing tests to make CI pass — fix the root cause.
+These are optional but recommended for non-trivial changes.
 
 ---
 
-## Pre-Push Checklist
+## When to Make Changes
 
-Before pushing any commit, verify:
+This repo is mostly **set-and-forget**. Common reasons to touch it:
 
-- [ ] `npm run lint` → exits 0
-- [ ] `npm run format:check` → exits 0
-- [ ] `npm test` → exits 0
+1. **Merge Dependabot PRs** — auto-generated dependency update PRs. Safe to merge directly.
+2. **Sync from upstream** — pull in bug fixes or new features from `anuraghazra/github-readme-stats` via GitHub's "Sync fork" button.
+3. **Tweak stats card appearance** — adjust query parameters in `henry9904/henry9904` README, not here.
 
 ---
 
-## Branch Strategy
+## Deployment
 
-- Development branches: `claude/**` or `feat/**`
-- Production branch: `main` (auto-deploys to Vercel)
-- Never force-push to `main`.
+- Vercel auto-deploys on every push to `main`.
+- The GitHub token (`PAT_1`) is set as an environment variable in Vercel — do **not** commit it to the repo.
+- Do not change `vercel.json` routing without understanding the serverless function structure.
 
 ---
 
 ## What NOT to Do
 
-- Do not skip or disable ESLint rules to suppress errors — fix the underlying issue.
+- Do not commit `.env` files or tokens.
 - Do not modify `package-lock.json` manually.
-- Do not commit `.env` files or API tokens.
-- Do not change Vercel config (`vercel.json`) without understanding the routing implications.
-- Do not run `npm test:e2e` in CI unless the environment has a live GitHub token set up.
+- Do not add GitHub Actions workflows without testing them locally first — this fork has no CI baseline to compare against.
